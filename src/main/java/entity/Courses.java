@@ -22,8 +22,8 @@ public class Courses {
     private LocalDate dateOfStart;
     private String description;
 
-    @ManyToMany(mappedBy = "courses") // "courses" - бул Instructor классындагы Listтин аты
-    @ManyToMany(mappedBy = "courses") //courses - бул Instructor классындагы Listтин аты
+    @ManyToMany(mappedBy = "courses")
+
     private List<Instructors> instructors;
 
     @ManyToMany
