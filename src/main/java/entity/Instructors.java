@@ -25,9 +25,9 @@ private String phoneNumber;
 
     @ManyToMany
     @JoinTable(
-            name = "course_instructor", // Таблицанын аты
+            name = "course_instructor", //Таблицанын аты
             joinColumns = @JoinColumn(name = "instructor_id"), // Өзүнүн IDси
-            inverseJoinColumns = @JoinColumn(name = "course_id") // Тиги тараптын IDси
+            inverseJoinColumns = @JoinColumn(name = "course_id") // Course ID
     )
     private List<Courses> courses;
 

@@ -63,11 +63,13 @@ entityManager.close();
     public void assignInstructorToCourse(Long instructorId, Long courseId) {
         EntityManager entityManager = HibernateConfig.getEntityManager();
         entityManager.getTransaction().begin();
+
         Instructors instructor = entityManager.find(Instructors.class,instructorId);
         Courses courses = entityManager.find(Courses.class, courseId);
         instructor.getCourses().add(courses);
         courses.getInstructors().add(instructor);
         entityManager.merge(instructor);
+
         entityManager.getTransaction().commit();
         entityManager.close();
     }
@@ -88,7 +90,7 @@ entityManager.close();
                 .setParameter("id", instructorId)
                 .getSingleResult();
 
-        // 2. Инструктордон курстардын тизмесин алабыз
+        // 2. Инструктордон курстардын тизмесин алдым
         List<Courses> courses = instructor.getCourses();
 
         entityManager.close();
