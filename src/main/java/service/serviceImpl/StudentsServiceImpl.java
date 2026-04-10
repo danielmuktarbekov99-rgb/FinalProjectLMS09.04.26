@@ -1,5 +1,6 @@
 package service.serviceImpl;
 
+import entity.Courses;
 import entity.Students;
 import repository.StudentsRepository;
 import repository.repositoryimpl.StudentsRepositoryImpl;
@@ -39,5 +40,10 @@ studentsRepository.deleteStudent(id);
     @Override
     public void assignStudentToCourse(Long studentId, Long coursesId) {
         studentsRepository.assignStudentToCourse(studentId, coursesId);
+    }
+//  7. Студенттин бардык курстарын дагы чыгара алышыбыз керек
+    @Override
+    public List<Courses> getStudentCourses(Long studentId) {
+        return studentsRepository.getStudentCourses(studentId);
     }
 }

@@ -4,6 +4,7 @@ import config.HibernateConfig;
 import entity.Courses;
 import entity.Students;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
 import repository.StudentsRepository;
 
 import java.util.List;
@@ -77,9 +78,18 @@ entityManager.close();
         entityManager.close();
     }
 
+//      7. Студенттин бардык курстарын дагы чыгара алышыбыз керек
+    public List<Courses> getStudentCourses(Long studentId) {
+        EntityManager entityManager = HibernateConfig.getEntityManager();
+        Students student = entityManager.createQuery(
+                        "SELECT s FROM Students s LEFT JOIN FETCH s.courses WHERE s.id = :id", Students.class)
+                .setParameter("id", studentId)
+                .getSingleResult();
+
+        return student.getCourses();
 
 
 
 
-
+    }
 }

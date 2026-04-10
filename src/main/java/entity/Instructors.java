@@ -45,7 +45,7 @@ private String phoneNumber;
                 ", lastName='" + lastName + '\'' +
                 ", email='" + email + '\'' +
                 ", phoneNumber='" + phoneNumber + '\'' +
-                '}'; // Тизмени (courses) алып салдык
+                '}';   // Тизмени (courses) алып салдым
     }
 
 }

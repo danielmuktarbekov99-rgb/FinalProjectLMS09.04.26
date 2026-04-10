@@ -27,6 +27,7 @@ public class App {
 //        coursesService.deleteCourse(1L);
 ////      3.  Курска инструкторду берген(assign) метод болсун
         coursesService.assignCourseToInstructor(1L,1L);
+    //    coursesService.assignCourseToInstructor(1L,1L);
 
 //        6.  Курстун сабактарын, студенттерин чыгарган метод болсун
 //        coursesService.getCourseLessonsAndStudents(1L);
@@ -43,6 +44,7 @@ public class App {
 ////      1.Инструкторду тузуп анан курска беруу керек
 //        instructorsService.assignInstructorToCourse(1L,1L);
 ////      5. Инструктордун бардык курстарын ала алышыбыз керек
+//        5. Инструктордун бардык курстарын ала алышыбыз керек
 //        System.out.println( instructorsService.getInstructorCourses(1L));
 //
 //
@@ -55,11 +57,14 @@ public class App {
 //        lessonsService.updateLesson(1L,new Lessons("ENGLISH", LocalDate.of(2018,10,30),"Translation"));
 //        lessonsService.deleteLesson(1L);
 ////      4.Сабак жуктоп жатканда кайсы курска тиешелуу экенин беришибиз керек
+//      4.Сабак жуктоп жатканда кайсы курска тиешелуу экенин беришибиз керек
 //        Lessons newLesson = new Lessons();
 //        newLesson.setTitle("Hibernate Many-to-One");
 //        newLesson.setPublishedDate(LocalDate.of(2026, 4, 9));
+//        newLesson.setDescription("СВЯЗЫ");
 //        newLesson.setDescription("Бул жерде сабактын мазмуну жазылат...");
 //        lessonsService.saveLesson(1L, newLesson);
+////
 //
 //
 //        System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~STUDENT~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
@@ -72,6 +77,8 @@ public class App {
 //        studentsService.deleteStudent(1L);
 ////      2. Студентти курска кошкон озунчо методу болуусу керек
  //       studentsService.assignStudentToCourse(1L,1L);
+ //       7. Студенттин бардык курстарын дагы чыгара алышыбыз керек
+//        System.out.println(studentsService.getStudentCourses(1L));
 //
 //
 //

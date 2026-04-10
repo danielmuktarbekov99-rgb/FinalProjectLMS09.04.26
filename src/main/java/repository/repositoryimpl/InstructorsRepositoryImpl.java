@@ -80,6 +80,21 @@ Instructors instructor = entityManager.find(Instructors.class,instructorId);
 List<Courses> courses = instructor.getCourses();
 entityManager.getTransaction().commit();
 entityManager.close();
+        EntityManager entityManager = HibernateConfig.getEntityManager();
+
+//      1. Инструкторду id боюнча табып,анын курстарын кошо жүктөп алдым (JOIN FETCH)
+        Instructors instructor = entityManager.createQuery(
+                        "SELECT i FROM Instructors i LEFT JOIN FETCH i.courses WHERE i.id = :id", Instructors.class)
+                .setParameter("id", instructorId)
+                .getSingleResult();
+
+        // 2. Инструктордон курстардын тизмесин алабыз
+        List<Courses> courses = instructor.getCourses();
+
+        entityManager.close();
         return courses;
     }
 }
+
+
+

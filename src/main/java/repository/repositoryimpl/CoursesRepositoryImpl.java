@@ -86,18 +86,22 @@ public void assignCourseToInstructor(Long courseId, Long instructorId) {
 
             if (course != null) {
                 System.out.println("Курстун аты: " + course.getTitle());
+                System.out.println("Course name: " + course.getTitle());
 
                 System.out.println("САБАКТАРЫ:");
+                System.out.println("Lessons:");
                 for (Lessons l : course.getLessons()) {
                     System.out.println(" - " + l.getTitle());
                 }
 
                 System.out.println("СТУДЕНТТЕРИ:");
+                System.out.println("Students:");
                 for (Students s : course.getStudents()) {
                     System.out.println("- " + s.getFirstName());
                 }
             } else {
                 System.out.println("Курс табылган жок!");
+                System.out.println("Course not found!");
             }
             entityManager.close();
         }
